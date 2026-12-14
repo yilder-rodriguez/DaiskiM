@@ -1,0 +1,229 @@
+/* DaiskiM – estilos */
+/* ============ TOKENS ============ */
+:root {
+  --bg: #0e0f14;
+  --surface: #171923;
+  --surface-2: #1f2230;
+  --border: #2a2e3f;
+  --text: #eceef5;
+  --muted: #8b90a5;
+  --accent: #ff4d6d;
+  --accent-2: #ff8fa3;
+  --radius: 14px;
+  --nav-h: 64px;
+  --header-h: 60px;
+}
+
+* { -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: #05060a;
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============ CONTENEDOR TIPO TELÉFONO ============ */
+.phone {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  background: var(--bg);
+  overflow: hidden;
+}
+/* En desktop se muestra como un teléfono */
+@media (min-width: 576px) {
+  body { background: radial-gradient(circle at 30% 20%, #1a1c2b, #05060a 70%); }
+  .phone {
+    width: 390px;
+    height: 800px;
+    max-height: 95vh;
+    border-radius: 42px;
+    border: 10px solid #20222e;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .7), 0 0 0 2px #000;
+  }
+}
+
+/* ============ HEADER ============ */
+.app-header {
+  position: absolute; inset: 0 0 auto 0;
+  height: var(--header-h);
+  display: flex; align-items: center; gap: 10px;
+  padding: 0 14px;
+  background: linear-gradient(var(--bg) 70%, transparent);
+  z-index: 20;
+}
+.logo { font-weight: 800; font-size: 1.15rem; letter-spacing: -.5px; white-space: nowrap; }
+.logo span { color: var(--accent); }
+.search-wrap { position: relative; flex: 1; min-width: 0; }
+.search-wrap i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+.search-wrap input {
+  width: 100%; background: var(--surface); border: 1px solid var(--border);
+  color: var(--text); border-radius: 999px; padding: 8px 12px 8px 34px; font-size: .9rem;
+  transition: border-color .2s, box-shadow .2s;
+}
+.search-wrap input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 77, 109, .18); }
+.avatar {
+  width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--accent);
+  object-fit: cover; cursor: pointer; flex-shrink: 0;
+}
+
+/* ============ PANTALLAS (vistas) ============ */
+.screen {
+  position: absolute; inset: 0;
+  padding: calc(var(--header-h) + 4px) 0 calc(var(--nav-h) + 12px);
+  overflow-y: auto; overflow-x: hidden;
+  opacity: 0; pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity .28s ease, transform .28s ease;
+  scrollbar-width: none;
+}
+.screen::-webkit-scrollbar { display: none; }
+.screen.active { opacity: 1; pointer-events: auto; transform: none; }
+
+/* Pantallas superpuestas (detalle / lector): entran desde la derecha */
+.overlay-screen {
+  position: absolute; inset: 0; background: var(--bg);
+  transform: translateX(100%);
+  transition: transform .32s cubic-bezier(.2, .8, .2, 1);
+  z-index: 40; overflow-y: auto; scrollbar-width: none;
+}
+.overlay-screen::-webkit-scrollbar { display: none; }
+.overlay-screen.open { transform: none; }
+#screen-reader { z-index: 50; background: #000; overflow: hidden; }
+
+.section-title { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 16px 8px; }
+.section-title h2 { font-size: 1.05rem; font-weight: 700; margin: 0; }
+.section-title a { color: var(--accent-2); font-size: .8rem; text-decoration: none; }
+
+/* ============ CHIPS ============ */
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 16px 6px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex-shrink: 0; border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); border-radius: 999px; padding: 6px 14px; font-size: .8rem;
+  transition: all .2s;
+}
+.chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* ============ CARRUSEL "CONTINUAR LEYENDO" ============ */
+.carousel-x {
+  display: flex; gap: 12px; overflow-x: auto; padding: 4px 16px 8px;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.carousel-x::-webkit-scrollbar { display: none; }
+.continue-card {
+  flex: 0 0 74%; scroll-snap-align: start; background: var(--surface);
+  border-radius: var(--radius); overflow: hidden; display: flex; cursor: pointer;
+  border: 1px solid var(--border); transition: transform .2s;
+}
+.continue-card:active { transform: scale(.97); }
+.continue-card img { width: 78px; height: 112px; object-fit: cover; }
+.continue-card .info { padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; flex: 1; }
+.continue-card h3 { font-size: .9rem; font-weight: 700; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.continue-card small { color: var(--muted); }
+.progress { height: 5px; background: var(--surface-2); }
+.progress-bar { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+
+/* ============ GRID DE MANGAS ============ */
+.manga-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 10px; padding: 4px 16px 8px; }
+.manga-card { cursor: pointer; animation: fadeUp .4s ease both; }
+.manga-card .cover { position: relative; border-radius: 10px; overflow: hidden; aspect-ratio: 2 / 3; background: var(--surface-2); }
+.manga-card .cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.manga-card:active .cover img { transform: scale(1.05); }
+.badge-new {
+  position: absolute; top: 6px; left: 6px; background: var(--accent); color: #fff;
+  font-size: .62rem; font-weight: 800; padding: 2px 7px; border-radius: 6px; letter-spacing: .5px;
+}
+.manga-card h4 { font-size: .78rem; font-weight: 600; margin: 6px 0 0; line-height: 1.2;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.manga-card small { color: var(--muted); font-size: .7rem; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* ============ NAV INFERIOR ============ */
+.bottom-nav {
+  position: absolute; inset: auto 0 0 0; height: var(--nav-h);
+  background: rgba(23, 25, 35, .94); backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-around; align-items: center; z-index: 30;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.nav-btn {
+  background: none; border: 0; color: var(--muted); display: flex; flex-direction: column;
+  align-items: center; gap: 2px; font-size: .68rem; padding: 6px 14px; transition: color .2s, transform .2s;
+}
+.nav-btn i { font-size: 1.3rem; }
+.nav-btn.active { color: var(--accent); }
+.nav-btn.active i { transform: translateY(-2px); }
+
+/* ============ DETALLE ============ */
+.detail-hero { position: relative; height: 300px; overflow: hidden; }
+.detail-hero .bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: blur(22px) brightness(.5); transform: scale(1.3); }
+.detail-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, var(--bg)); }
+.detail-hero .cover-big {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 2;
+  width: 160px; aspect-ratio: 2/3; object-fit: cover; border-radius: 12px; box-shadow: 0 12px 30px rgba(0, 0, 0, .6);
+}
+.round-btn {
+  position: absolute; top: 14px; z-index: 5; width: 38px; height: 38px; border-radius: 50%;
+  border: 0; background: rgba(0, 0, 0, .5); color: #fff; backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+}
+.detail-body { padding: 0 18px 24px; }
+.tag { display: inline-block; font-size: .7rem; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); color: var(--accent-2); margin: 0 4px 4px 0; }
+.chapter-item {
+  display: flex; justify-content: space-between; align-items: center; padding: 12px 14px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px;
+  cursor: pointer; transition: background .2s, transform .15s;
+}
+.chapter-item:active { transform: scale(.98); background: var(--surface-2); }
+.chapter-item.read { opacity: .55; }
+.btn-accent { background: var(--accent); border: 0; color: #fff; font-weight: 700; border-radius: 12px; padding: 12px; }
+.btn-accent:hover { background: #ff3358; color: #fff; }
+
+/* ============ LECTOR ============ */
+.reader-stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.reader-stage img { max-width: 100%; max-height: 100%; object-fit: contain; animation: fadeIn .25s ease; user-select: none; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.tap-zone { position: absolute; top: 0; bottom: 0; z-index: 3; }
+.tap-left { left: 0; width: 30%; } .tap-center { left: 30%; width: 40%; } .tap-right { right: 0; width: 30%; }
+.reader-bar {
+  position: absolute; left: 0; right: 0; z-index: 6; padding: 12px 14px;
+  background: rgba(10, 10, 14, .88); backdrop-filter: blur(10px); transition: transform .28s ease;
+}
+.reader-top { top: 0; display: flex; align-items: center; gap: 12px; }
+.reader-bottom { bottom: 0; }
+.reader-top.hidden-ui { transform: translateY(-100%); }
+.reader-bottom.hidden-ui { transform: translateY(100%); }
+.reader-top h6 { margin: 0; font-size: .9rem; }
+.reader-top small { color: var(--muted); }
+input[type=range] { accent-color: var(--accent); width: 100%; }
+.ctrl-btn { background: var(--surface-2); border: 0; color: var(--text); border-radius: 10px; padding: 8px 14px; font-size: .85rem; }
+.ctrl-btn:disabled { opacity: .35; }
+
+/* ============ SKELETON (carga simulada) ============ */
+.skeleton { background: linear-gradient(90deg, var(--surface) 25%, var(--surface-2) 37%, var(--surface) 63%); background-size: 400% 100%; animation: shimmer 1.3s infinite; border-radius: 10px; }
+@keyframes shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+
+/* ============ AJUSTES ============ */
+.setting-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--border); }
+.source-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.source-dot { width: 10px; height: 10px; border-radius: 50%; background: #3ddc84; }
+.empty { text-align: center; color: var(--muted); padding: 50px 20px; }
+.empty i { font-size: 2.4rem; display: block; margin-bottom: 8px; }
+
+/* ============ LOGO / SPLASH DaiskiM ============ */
+.brand { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+.brand img { width: 30px; height: 30px; border-radius: 8px; object-fit: cover; }
+.splash {
+  position: absolute; inset: 0; z-index: 100; background: #05060a;
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity .5s ease, visibility .5s;
+}
+.splash.hide { opacity: 0; visibility: hidden; }
+.splash img { width: 100%; height: 100%; object-fit: cover; animation: splashIn .9s ease both; }
+@keyframes splashIn { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
